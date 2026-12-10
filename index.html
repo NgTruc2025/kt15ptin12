@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra 15 phút — Tin học 12 (Bài 7–11)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef3f8;color:#16324f}
+  .wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+  .card{background:#fff;border-radius:14px;padding:24px;box-shadow:0 2px 10px rgba(22,50,79,.12);margin-bottom:18px}
+  h1{font-size:26px;margin:0 0 6px;color:#0b3d66}
+  .sub{color:#4a6a86;margin:0 0 18px}
+  label{display:block;font-weight:bold;margin:14px 0 6px}
+  input[type=text],select{width:100%;padding:12px;font-size:17px;border:1.5px solid #b9cbdd;border-radius:9px}
+  button{background:#0b7a75;color:#fff;border:0;border-radius:10px;padding:14px 26px;font-size:18px;font-weight:bold;cursor:pointer}
+  button:hover{background:#096660}
+  button:disabled{background:#9db8c9;cursor:not-allowed}
+  .rules{background:#fff7e8;border:1px solid #f0d9a8;border-radius:10px;padding:14px 18px;margin:18px 0;line-height:1.55}
+  .bar{position:sticky;top:0;background:#0b3d66;color:#fff;border-radius:0 0 12px 12px;padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;z-index:5}
+  .bar .timer{font-size:24px;font-weight:bold;margin-left:auto}
+  .bar .timer.warn{color:#ffb3a7}
+  .q{margin-bottom:16px}
+  .q .stem{font-size:18px;font-weight:bold;line-height:1.5;margin-bottom:10px;white-space:pre-wrap}
+  .opt{display:block;width:100%;text-align:left;background:#f4f8fc;color:#16324f;border:1.5px solid #c4d6e6;border-radius:10px;padding:12px 16px;font-size:17px;font-weight:normal;margin:8px 0;white-space:pre-wrap;line-height:1.45}
+  .opt:hover{background:#e6f0f8}
+  .opt.sel{background:#d3ecdf;border-color:#0b7a75;font-weight:bold}
+  .opt:disabled{opacity:.85;cursor:default}
+  .score{font-size:44px;font-weight:bold;color:#0b7a75;text-align:center;margin:14px 0 4px}
+  .center{text-align:center}
+  .note{color:#8a6d1a;background:#fff7e8;border:1px solid #f0d9a8;border-radius:9px;padding:10px 14px;margin-top:16px;line-height:1.5}
+  .err{color:#9c2b1b;background:#fdecea;border:1px solid #f3b8ae;border-radius:9px;padding:10px 14px;margin-top:16px;line-height:1.5}
+  .ok{color:#0b5c46;background:#e3f4ec;border:1px solid #a9dcc4;border-radius:9px;padding:10px 14px;margin-top:16px;line-height:1.5}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- MÀN HÌNH BẮT ĐẦU -->
+  <div id="startScreen" class="card">
+    <h1>Kiểm tra 15 phút — Tin học 12 (Bài 7–11)</h1>
+    <p class="sub">Trường THPT Giá Rai • Làm bài trên máy tính • Thời gian: 15 phút</p>
+    <label for="hoTen">1. Họ và tên</label>
+    <input type="text" id="hoTen" placeholder="Ví dụ: Nguyễn Văn A" autocomplete="off">
+    <label for="maDe">2. Mã đề (giáo viên chỉ định)</label>
+    <select id="maDe">
+      <option value="tin12-kt15-b7-11-m1">Tin 12 — Bài 7–11 (Mã 1) — 20 câu trắc nghiệm, 15 phút, thang điểm 10 (0,5 điểm/câu)</option>
+      <option value="tin12-kt15-b7-11-m2">Tin 12 — Bài 7–11 (Mã 2) — 20 câu trắc nghiệm, 15 phút, thang điểm 10 (0,5 điểm/câu)</option>
+      <option value="tin12-kt15-b7-11-m3">Tin 12 — Bài 7–11 (Mã 3) — 20 câu trắc nghiệm, 15 phút, thang điểm 10 (0,5 điểm/câu)</option>
+      <option value="tin12-kt15-b7-11-m4">Tin 12 — Bài 7–11 (Mã 4) — 20 câu trắc nghiệm, 15 phút, thang điểm 10 (0,5 điểm/câu)</option>
+    </select>
+    <label for="lop">3. Lớp</label>
+    <select id="lop">
+      <option>12T7</option><option>12T8</option><option>12T9</option><option>12T10</option>
+    </select>
+    <div class="rules">
+      <b>Quy định:</b> Thời gian làm bài 15 phút, hết giờ hệ thống tự nộp bài.
+      Bài làm ở chế độ toàn màn hình; chuyển tab hoặc thoát toàn màn hình bị tính 1 lần vi phạm,
+      đủ 3 lần vi phạm hệ thống tự nộp bài và ghi VI PHẠM. Mỗi học sinh chỉ làm 1 lần cho mỗi mã đề.
+      Thứ tự câu hỏi và phương án được xáo trộn riêng cho từng học sinh.
+    </div>
+    <button id="btnStart">Bắt đầu làm bài</button>
+    <div id="startMsg"></div>
+  </div>
+
+  <!-- MÀN HÌNH LÀM BÀI -->
+  <div id="examScreen" class="hidden">
+    <div class="bar">
+      <span id="who"></span>
+      <span id="progress"></span>
+      <span id="viol"></span>
+      <span class="timer" id="timer">15:00</span>
+    </div>
+    <div id="questions" style="margin-top:18px"></div>
+    <div class="center"><button id="btnSubmit">Nộp bài</button></div>
+  </div>
+
+  <!-- MÀN HÌNH KẾT QUẢ -->
+  <div id="resultScreen" class="card hidden">
+    <h1 class="center">Đã nộp bài thành công</h1>
+    <p class="sub center" id="resultWho"></p>
+    <div class="score" id="resultScore"></div>
+    <p class="center" id="resultDetail"></p>
+    <p class="center" id="resultViol"></p>
+    <div id="sendMsg"></div>
+    <p class="center" style="color:#4a6a86">Nếu có thắc mắc về điểm, em liên hệ giáo viên.</p>
+  </div>
+
+</div>
+<script>
+"use strict";
+/* =====================================================================
+   CẤU HÌNH — GIÁO VIÊN CHỈ CẦN SỬA 2 DÒNG DƯỚI ĐÂY
+   1) ENDPOINT_URL: dán link Apps Script cổng nhận điểm (kết thúc /exec)
+      vào giữa hai dấu nháy, thay cho dòng DAN_LINK_APPS_SCRIPT_VAO_DAY.
+   2) TOKEN: mã kiểm tra đơn giản, phải GIỐNG hệt TOKEN trong
+      Endpoint-Apps-Script.gs. Muốn đổi thì đổi cả hai nơi.
+   ===================================================================== */
+var CONFIG = {
+  ENDPOINT_URL: "DAN_LINK_APPS_SCRIPT_VAO_DAY",
+  TOKEN: "tin12-kt15-gia-rai-2026",
+  DURATION_SECONDS: 900
+};
+
+/* Ngân hàng câu hỏi: 4 mã × 20 câu, chép nguyên văn từ hệ Apps Script
+   Mã 1-2-3-4 đang chạy (không sửa câu hỏi, phương án hay đáp án). */
+var BANK = {
+ "tin12-kt15-b7-11-m1": [
+  {
+   "id": "C1",
+   "stem": "HTML là viết tắt của cụm từ nào?",
+   "options": [
+    "Hypertext Markup Language.",
+    "Hyperlink Text Management Language.",
+    "Hightext Machine Language.",
+    "Hypertext Modern Language."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C2",
+   "stem": "Tệp trang HTML thường có phần mở rộng nào?",
+   "options": [
+    ".docx hoặc .txt.",
+    ".html hoặc .htm.",
+    ".exe hoặc .bat.",
+    ".pdf hoặc .png."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C3",
+   "stem": "Phát biểu nào sau đây đúng về phần tử HTML?",
+   "options": [
+    "Phần tử HTML chỉ gồm thẻ bắt đầu.",
+    "<!DOCTYPE html> được xem là một phần tử HTML.",
+    "Một phần tử gồm thẻ mở, thẻ đóng và nội dung ở giữa.",
+    "Thẻ đơn như <br/> cũng phải có thẻ kết thúc </br>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C4",
+   "stem": "Về cấu trúc của một tệp HTML, phát biểu nào sau đây đúng?",
+   "options": [
+    "Phần tử <body> chứa phần tử <title>.",
+    "Phần tử <head> chứa nội dung hiển thị của trang web.",
+    "Dòng <!DOCTYPE html> là phần tử gốc của cây HTML.",
+    "Phần tử <html> là phần tử gốc, chứa <head> và <body>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C5",
+   "stem": "Thuộc tính nào dùng để thiết lập định dạng như màu sắc, phông chữ, cỡ chữ, kiểu chữ, căn lề cho một phần tử HTML?",
+   "options": [
+    "style.",
+    "format.",
+    "design.",
+    "set."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C6",
+   "stem": "Thẻ nào sau đây dùng để tạo tiêu đề chính của văn bản?",
+   "options": [
+    "<p>.",
+    "<h1>.",
+    "<div>.",
+    "<span>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C7",
+   "stem": "Phát biểu nào sau đây đúng về <div> và <span>?",
+   "options": [
+    "<span> bắt đầu trên dòng mới, <div> hiển thị trên cùng dòng.",
+    "Cả <div> và <span> đều không thể chứa văn bản.",
+    "<div> bắt đầu trên dòng mới; <span> ở cùng dòng đang viết.",
+    "<div> chỉ dùng cho tiêu đề, <span> chỉ dùng cho đoạn văn."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C8",
+   "stem": "Đoạn mã <p style=\"color: red; font-size: 20px\">Tin học 12</p> hiển thị như thế nào trên trình duyệt?",
+   "options": [
+    "Chữ màu xanh, cỡ chữ 20px.",
+    "Chữ màu đỏ, cỡ chữ 10px.",
+    "Chữ màu đỏ, in đậm, cỡ chữ 20px.",
+    "Chữ màu đỏ, cỡ chữ 20px."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C9",
+   "stem": "Cặp thẻ nào sau đây dùng để tạo danh sách có thứ tự?",
+   "options": [
+    "<ol></ol>.",
+    "<ul></ul>.",
+    "<dl></dl>.",
+    "<li></li>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C10",
+   "stem": "Thẻ nào sau đây dùng để tạo ô tiêu đề trong bảng?",
+   "options": [
+    "<td>.",
+    "<th>.",
+    "<tr>.",
+    "<table>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C11",
+   "stem": "Muốn danh sách có thứ tự bắt đầu từ số 3, em dùng thuộc tính nào của thẻ <ol>?",
+   "options": [
+    "type=\"a\".",
+    "type=\"3\".",
+    "start=\"3\".",
+    "list-style-type: 3."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C12",
+   "stem": "Trong một bảng, ô tiêu đề “Môn học” cần gộp 2 hàng dọc. Cần làm gì với ô đó và các hàng tiếp theo?",
+   "options": [
+    "Thêm colspan=\"2\" cho ô đó và giữ nguyên các hàng sau.",
+    "Thêm rowspan=\"2\" cho ô đó và thêm một ô trống ở hàng sau.",
+    "Thêm colspan=\"2\" cho ô đó và bỏ ô tương ứng ở hàng sau.",
+    "Thêm rowspan=\"2\" cho ô đó và bỏ ô tương ứng ở hàng sau."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C13",
+   "stem": "Thẻ và thuộc tính nào sau đây dùng để tạo siêu liên kết trong HTML?",
+   "options": [
+    "Thẻ <a> với thuộc tính href.",
+    "Thẻ <href> với thuộc tính a.",
+    "Thẻ <a> với thuộc tính src.",
+    "Thẻ <link> với thuộc tính href."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C14",
+   "stem": "Đường dẫn nào sau đây là đường dẫn tương đối?",
+   "options": [
+    "https://www.nxbgd.vn/.",
+    "BT/bai_tap_1.html.",
+    "http://google.com.",
+    "https://example.com/index.html."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C15",
+   "stem": "Để tạo liên kết tới một vị trí trong cùng trang web, cần làm gì?",
+   "options": [
+    "Chỉ cần đặt href=\"#id\" mà không cần tạo phần tử có id.",
+    "Đặt thuộc tính id cho thẻ <a> rồi dùng href=\"tên tệp\".",
+    "Đặt id duy nhất cho phần tử đích, rồi dùng href=\"#id\".",
+    "Dùng đường dẫn tuyệt đối tới vị trí đó trong trang."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C16",
+   "stem": "Trang index.html ở thư mục gốc; tệp bai_tap_1.html nằm trong thư mục BT, thư mục BT nằm cùng thư mục cha với index.html. Từ index.html, liên kết đúng tới bai_tap_1.html là?",
+   "options": [
+    "<a href=\"index.html\">Bài tập 1</a>.",
+    "<a href=\"../BT/bai_tap_1.html\">Bài tập 1</a>.",
+    "<a href=\"https://example.com/BT/bai_tap_1.html\">Bài tập 1</a>.",
+    "<a href=\"BT/bai_tap_1.html\">Bài tập 1</a>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C17",
+   "stem": "Thẻ nào sau đây dùng để chèn ảnh vào trang web?",
+   "options": [
+    "<img>.",
+    "<video>.",
+    "<audio>.",
+    "<iframe>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C18",
+   "stem": "Thuộc tính nào sau đây thẻ <audio> KHÔNG có (so với thẻ <video>)?",
+   "options": [
+    "controls.",
+    "width.",
+    "src.",
+    "autoplay."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C19",
+   "stem": "Thuộc tính alt của thẻ <img> dùng để làm gì?",
+   "options": [
+    "Chỉ rõ đường dẫn tới tệp ảnh cần chèn.",
+    "Thiết lập chiều rộng hiển thị của ảnh trên trang.",
+    "Hiển thị văn bản thay thế khi ảnh bị lỗi.",
+    "Tự động phát ảnh khi trang được mở trên trình duyệt."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C20",
+   "stem": "Ảnh gốc có kích thước 800 × 600 pixel. Chèn ảnh bằng <img src=\"anh.png\" width=\"400\"> (chỉ đặt width). Ảnh hiển thị với kích thước nào?",
+   "options": [
+    "400 × 600 pixel.",
+    "800 × 300 pixel.",
+    "400 × 400 pixel.",
+    "400 × 300 pixel."
+   ],
+   "correct": 3
+  }
+ ],
+ "tin12-kt15-b7-11-m2": [
+  {
+   "id": "C1",
+   "stem": "Bạn An soạn trang giới thiệu câu lạc bộ bằng HTML. Trong HTML, nội dung trang được đánh dấu chủ yếu bằng gì?",
+   "options": [
+    "Các lệnh điều khiển máy in.",
+    "Các thẻ đặt trong dấu < >.",
+    "Các công thức tính toán.",
+    "Các bảng dữ liệu liên kết."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C2",
+   "stem": "Thẻ nào sau đây là thẻ đơn, không có thẻ kết thúc tương ứng?",
+   "options": [
+    "<p> đoạn văn </p>.",
+    "<h1> tiêu đề </h1>.",
+    "<br> xuống dòng.",
+    "<b> in đậm </b>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C3",
+   "stem": "Trang web của thư viện trường mở lên chỉ thấy tiêu đề thẻ trình duyệt mà không thấy nội dung. Khả năng nào sau đây đúng nhất?",
+   "options": [
+    "Nội dung hiển thị bị đặt trong <head>.",
+    "Nội dung hiển thị bị đặt trong <body>.",
+    "Tệp thiếu dòng <!DOCTYPE html>.",
+    "Trang chưa đặt thuộc tính style."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C4",
+   "stem": "Trong đoạn mã <p class=\"note\">Thông báo</p>, thành phần class=\"note\" được gọi là gì?",
+   "options": [
+    "Thẻ bắt đầu của phần tử.",
+    "Nội dung của phần tử.",
+    "Thẻ kết thúc của phần tử.",
+    "Thuộc tính của thẻ <p>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C5",
+   "stem": "Muốn đoạn văn trên trang câu lạc bộ được căn giữa, em dùng đặc tính nào trong thuộc tính style?",
+   "options": [
+    "text-align.",
+    "font-size.",
+    "color.",
+    "font-family."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C6",
+   "stem": "Thẻ nào sau đây dùng để tạo một đoạn văn bản trên trang web?",
+   "options": [
+    "<h2>.",
+    "<p>.",
+    "<br>.",
+    "<span>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C7",
+   "stem": "Tiêu đề chính của trang tin trường đang quá to so với tiêu đề mục. Cách sửa nào sau đây đúng?",
+   "options": [
+    "Đổi tiêu đề mục thành <h1> giống tiêu đề chính.",
+    "Đổi tiêu đề chính thành <h6> cho nhỏ lại.",
+    "Giữ <h1> cho tiêu đề chính, mục dùng <h2>.",
+    "Bỏ hết thẻ tiêu đề, chỉ dùng thẻ <p>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C8",
+   "stem": "Đoạn mã <p style=\"text-align: center; color: blue\">Hội chợ xuân</p> hiển thị như thế nào?",
+   "options": [
+    "Chữ màu xanh, căn lề trái.",
+    "Chữ màu đỏ, căn giữa trang.",
+    "Chữ màu xanh, in đậm toàn bộ.",
+    "Chữ màu xanh, căn giữa trang."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C9",
+   "stem": "Danh sách các bước đăng kí mượn sách theo thứ tự 1, 2, 3 nên tạo bằng cặp thẻ nào?",
+   "options": [
+    "<ol> và <li>.",
+    "<ul> và <li>.",
+    "<dl> và <dt>.",
+    "<table> và <tr>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C10",
+   "stem": "Trong bảng thời khóa biểu, thẻ nào dùng để tạo một hàng của bảng?",
+   "options": [
+    "<td>.",
+    "<tr>.",
+    "<th>.",
+    "<caption>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C11",
+   "stem": "Muốn danh sách thành viên câu lạc bộ hiển thị dấu chấm tròn thay vì số thứ tự, em dùng thẻ nào?",
+   "options": [
+    "<ol> với type=\"1\".",
+    "<ol> với start=\"1\".",
+    "<ul> với các mục <li>.",
+    "<dl> với các mục <dt>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C12",
+   "stem": "Bảng điểm thi đua cần ô “Tổng” gộp 3 cột ngang ở hàng cuối. Cách làm nào sau đây đúng?",
+   "options": [
+    "Đặt rowspan=\"3\" cho ô “Tổng”, giữ nguyên các ô còn lại.",
+    "Đặt colspan=\"3\" cho ô “Tổng”, thêm hai ô trống bên cạnh.",
+    "Đặt rowspan=\"3\" cho ô “Tổng”, bỏ hai ô ở hàng dưới.",
+    "Đặt colspan=\"3\" cho ô “Tổng”, bỏ hai ô cùng hàng."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C13",
+   "stem": "Thuộc tính nào của thẻ <a> cho biết địa chỉ trang đích khi bấm vào liên kết?",
+   "options": [
+    "href.",
+    "src.",
+    "alt.",
+    "target."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C14",
+   "stem": "Đường dẫn nào sau đây là đường dẫn tuyệt đối?",
+   "options": [
+    "thumuc/anh/logo-truong.png.",
+    "https://thptgiarai.edu.vn.",
+    "trang/gioi-thieu-chung.html.",
+    "../trang-chu/index.html."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C15",
+   "stem": "Học sinh bấm liên kết “Trang chủ” trong trang con nhưng trình duyệt báo không tìm thấy tệp. Nguyên nhân nào sau đây hợp lí nhất?",
+   "options": [
+    "Liên kết chưa đặt thuộc tính target.",
+    "Trang con chưa có thẻ <title>.",
+    "href trỏ sai vị trí tệp trang chủ.",
+    "Trang chủ chưa chèn hình ảnh nào."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C16",
+   "stem": "Trang CLB/bongda.html muốn liên kết về index.html ở thư mục cha của thư mục CLB. href đúng là gì?",
+   "options": [
+    "href=\"index.html\".",
+    "href=\"CLB/index.html\".",
+    "href=\"https://index.html\".",
+    "href=\"../index.html\"."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C17",
+   "stem": "Thẻ nào sau đây dùng để chèn một đoạn âm thanh vào trang web?",
+   "options": [
+    "<audio>.",
+    "<video>.",
+    "<img>.",
+    "<iframe>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C18",
+   "stem": "Muốn người xem tự bấm nút phát/dừng video giới thiệu trường, em thêm thuộc tính nào vào thẻ <video>?",
+   "options": [
+    "autoplay.",
+    "controls.",
+    "loop.",
+    "muted."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C19",
+   "stem": "Ảnh logo trường không hiển thị, chỉ thấy dòng chữ “Logo trường”. Dòng chữ đó đến từ đâu?",
+   "options": [
+    "Thuộc tính src của thẻ <img>.",
+    "Tên tệp ảnh trong thư mục.",
+    "Thuộc tính alt của thẻ <img>.",
+    "Tiêu đề <title> của trang."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C20",
+   "stem": "Ảnh gốc 1200 × 900 pixel, chèn bằng <img src=\"santruong.jpg\" height=\"300\"> (chỉ đặt height). Ảnh hiển thị kích thước nào?",
+   "options": [
+    "300 × 300 pixel.",
+    "1200 × 300 pixel.",
+    "300 × 225 pixel.",
+    "400 × 300 pixel."
+   ],
+   "correct": 3
+  }
+ ],
+ "tin12-kt15-b7-11-m3": [
+  {
+   "id": "C1",
+   "stem": "Phần mềm nào sau đây thường dùng để soạn thảo mã HTML của trang web lớp em?",
+   "options": [
+    "Microsoft Excel.",
+    "Adobe Photoshop.",
+    "Visual Studio Code.",
+    "Windows Media Player."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C2",
+   "stem": "Dòng đầu tiên của tệp HTML khai báo loại tài liệu thường viết như thế nào?",
+   "options": [
+    "<html doctype>.",
+    "<head html>.",
+    "<title html>.",
+    "<!DOCTYPE html>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C3",
+   "stem": "Tiêu đề “Trang chủ — THPT Giá Rai” hiện trên thẻ trình duyệt được đặt trong cặp thẻ nào?",
+   "options": [
+    "<title> và </title>.",
+    "<h1> và </h1>.",
+    "<body> và </body>.",
+    "<p> và </p>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C4",
+   "stem": "Phát biểu nào sau đây đúng về thẻ bắt đầu và thẻ kết thúc của một phần tử HTML?",
+   "options": [
+    "Thẻ kết thúc viết giống hệt thẻ bắt đầu.",
+    "Thẻ kết thúc có thêm dấu / trước tên thẻ.",
+    "Mọi phần tử đều không cần thẻ kết thúc.",
+    "Thẻ bắt đầu luôn chứa thuộc tính style."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C5",
+   "stem": "Muốn làm nổi bật một từ khóa trong đoạn văn bằng chữ in đậm, em dùng cặp thẻ nào?",
+   "options": [
+    "<i> và </i>.",
+    "<u> và </u>.",
+    "<b> và </b>.",
+    "<p> và </p>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C6",
+   "stem": "Đặc tính nào trong thuộc tính style dùng để đổi phông chữ của văn bản?",
+   "options": [
+    "font-size.",
+    "color.",
+    "text-align.",
+    "font-family."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C7",
+   "stem": "Đoạn mã <p>Dòng một<br>Dòng hai</p> hiển thị trên trình duyệt như thế nào?",
+   "options": [
+    "Hai dòng trong cùng một đoạn văn.",
+    "Hai đoạn văn cách nhau một dòng trống.",
+    "Một dòng duy nhất nối liền nhau.",
+    "Dòng hai bị ẩn khỏi trang web."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C8",
+   "stem": "Muốn tiêu đề “Thông báo” màu đỏ, cỡ chữ 24px, đoạn mã nào sau đây đúng?",
+   "options": [
+    "<h2 style=\"color: red; font-size: 24\">Thông báo</h2>.",
+    "<h2 style=\"color: red; font-size: 24px\">Thông báo</h2>.",
+    "<h2 color=\"red\" font-size=\"24px\">Thông báo</h2>.",
+    "<h2 style=\"red; 24px\">Thông báo</h2>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C9",
+   "stem": "Mỗi mục trong danh sách <ul> hoặc <ol> được tạo bằng thẻ nào?",
+   "options": [
+    "<dt>.",
+    "<dd>.",
+    "<li>.",
+    "<td>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C10",
+   "stem": "Thẻ nào sau đây dùng để tạo ô dữ liệu thông thường trong bảng?",
+   "options": [
+    "<th>.",
+    "<tr>.",
+    "<table>.",
+    "<td>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C11",
+   "stem": "Danh sách có thứ tự hiển thị a, b, c thay vì 1, 2, 3. Thuộc tính nào đã được đặt cho thẻ <ol>?",
+   "options": [
+    "type=\"a\".",
+    "start=\"a\".",
+    "type=\"A\".",
+    "start=\"1\"."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C12",
+   "stem": "Bảng lịch trực nhật có hàng tiêu đề 4 cột, hàng dữ liệu đầu tiên chỉ hiện 3 ô và bị lệch cột. Nguyên nhân nào sau đây hợp lí nhất?",
+   "options": [
+    "Hàng dữ liệu thiếu một ô <td> so với hàng tiêu đề.",
+    "Bảng chưa đặt thuộc tính border cho các ô.",
+    "Hàng tiêu đề dùng <th> thay vì <td>.",
+    "Bảng chưa có thẻ <caption> ở đầu."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C13",
+   "stem": "Siêu liên kết trong trang web cho phép người dùng làm gì khi bấm vào?",
+   "options": [
+    "Đổi màu nền của toàn bộ trang web.",
+    "Tải lại trang web đang xem hiện tại.",
+    "Chuyển tới trang hoặc vị trí khác.",
+    "In trang web ra giấy ngay lập tức."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C14",
+   "stem": "Liên kết href=\"mail.google.com/mail/u/0/\" thuộc loại đường dẫn nào?",
+   "options": [
+    "Đường dẫn tuyệt đối.",
+    "Đường dẫn thư mục gốc.",
+    "Đường dẫn thư mục cha.",
+    "Đường dẫn tương đối."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C15",
+   "stem": "Muốn liên kết tới trang của Sở Giáo dục mở trong thẻ trình duyệt mới, em thêm thuộc tính nào?",
+   "options": [
+    "target=\"_blank\".",
+    "target=\"_self\".",
+    "href=\"_blank\".",
+    "src=\"_blank\"."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C16",
+   "stem": "Trang dài giới thiệu trường có mục “Lịch sử” với id=\"lichsu\". Liên kết nhảy tới mục đó viết đúng là gì?",
+   "options": [
+    "<a href=\"lichsu\">Lịch sử</a>.",
+    "<a href=\"#lichsu\">Lịch sử</a>.",
+    "<a id=\"#lichsu\">Lịch sử</a>.",
+    "<a href=\"lichsu.html\">Lịch sử</a>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C17",
+   "stem": "Định dạng ảnh nào sau đây thường dùng để chèn ảnh chụp sân trường lên trang web?",
+   "options": [
+    "MP3.",
+    "MP4.",
+    "JPEG.",
+    "DOCX."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C18",
+   "stem": "Khung nội tuyến <iframe> trên trang câu lạc bộ thường dùng để làm gì?",
+   "options": [
+    "Chèn ảnh nền cho toàn bộ trang web.",
+    "Phát âm thanh ngay khi mở trang web.",
+    "Đổi phông chữ hiển thị của trang web.",
+    "Nhúng nội dung trang khác vào trang."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C19",
+   "stem": "Thuộc tính src của thẻ <img> có vai trò gì khi chèn ảnh logo trường?",
+   "options": [
+    "Chỉ đường dẫn tới tệp ảnh.",
+    "Đặt văn bản thay thế cho ảnh.",
+    "Thiết lập chiều cao của ảnh.",
+    "Tạo liên kết khi bấm vào ảnh."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C20",
+   "stem": "Ảnh gốc 900 × 600 pixel, chèn bằng <img src=\"lop.jpg\" width=\"450\" height=\"450\">. Ảnh hiển thị thế nào?",
+   "options": [
+    "Giữ nguyên tỉ lệ 3:2 như ảnh gốc ban đầu.",
+    "Bị kéo giãn thành hình vuông 450 × 450.",
+    "Tự thu nhỏ còn đúng 450 × 300 pixel.",
+    "Không hiển thị vì đặt cả hai chiều cùng lúc."
+   ],
+   "correct": 1
+  }
+ ],
+ "tin12-kt15-b7-11-m4": [
+  {
+   "id": "C1",
+   "stem": "Trình duyệt web có vai trò gì đối với tệp HTML của trang lớp em?",
+   "options": [
+    "Soạn thảo và lưu trữ mã HTML.",
+    "Dịch mã HTML thành trang hiển thị.",
+    "Nén tệp HTML cho nhẹ hơn.",
+    "Kiểm tra lỗi chính tả trong trang."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C2",
+   "stem": "Phần tử gốc chứa toàn bộ nội dung của một tệp HTML là phần tử nào?",
+   "options": [
+    "<body>.",
+    "<head>.",
+    "<html>.",
+    "<title>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C3",
+   "stem": "Bạn Lan viết <P>Giới thiệu</P> và trang vẫn hiển thị đúng. Điều này cho thấy điều gì?",
+   "options": [
+    "HTML bắt buộc viết mọi thẻ bằng chữ hoa.",
+    "Trình duyệt tự sửa mọi lỗi cú pháp trong mã.",
+    "Thẻ <p> không cần có thẻ kết thúc tương ứng.",
+    "Tên thẻ HTML không phân biệt hoa thường."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C4",
+   "stem": "Thông tin khai báo bảng mã kí tự UTF-8 cho trang tiếng Việt thường đặt ở đâu?",
+   "options": [
+    "Trong phần tử <head> của trang.",
+    "Trong phần tử <body> của trang.",
+    "Trong thẻ tiêu đề <h1> đầu trang.",
+    "Trong thuộc tính style của đoạn văn."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C5",
+   "stem": "Thẻ nào sau đây tạo tiêu đề có cỡ chữ nhỏ nhất trong các mức tiêu đề?",
+   "options": [
+    "<h1>.",
+    "<h6>.",
+    "<h3>.",
+    "<p>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C6",
+   "stem": "Muốn gạch chân tên sách trong đoạn giới thiệu thư viện, em dùng cặp thẻ nào?",
+   "options": [
+    "<b> và </b>.",
+    "<i> và </i>.",
+    "<u> và </u>.",
+    "<s> và </s>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C7",
+   "stem": "Phát biểu nào sau đây đúng về thuộc tính style của một phần tử HTML?",
+   "options": [
+    "Mỗi phần tử chỉ đặt được một đặc tính duy nhất.",
+    "Đặc tính và giá trị ngăn cách bằng dấu phẩy (,).",
+    "Thuộc tính style chỉ dùng được cho thẻ <p>.",
+    "Nhiều đặc tính ngăn cách nhau bằng dấu chấm phẩy."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C8",
+   "stem": "Đoạn mã <span style=\"color: green; font-weight: bold\">Đạt giải Nhất</span> hiển thị thế nào?",
+   "options": [
+    "Chữ màu xanh lá, in đậm.",
+    "Chữ màu xanh lá, in nghiêng.",
+    "Chữ màu đen, in đậm.",
+    "Chữ màu xanh dương, in đậm."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C9",
+   "stem": "Cặp thẻ nào sau đây dùng để tạo danh sách không có thứ tự?",
+   "options": [
+    "<ol></ol>.",
+    "<ul></ul>.",
+    "<dl></dl>.",
+    "<li></li>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C10",
+   "stem": "Toàn bộ một bảng dữ liệu trên trang web được bao bởi cặp thẻ nào?",
+   "options": [
+    "<tr> hàng </tr>.",
+    "<td> ô dữ liệu </td>.",
+    "<table></table>.",
+    "<th> ô tiêu đề </th>."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C11",
+   "stem": "Muốn danh sách có thứ tự đánh số I, II, III kiểu La Mã hoa, em đặt thuộc tính nào cho <ol>?",
+   "options": [
+    "type=\"i\".",
+    "start=\"I\".",
+    "type=\"A\".",
+    "type=\"I\"."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C12",
+   "stem": "Bảng phân công trực tuần cần cột “Thứ” gộp 2 hàng cho thứ Hai và thứ Ba chung một ô. Cách làm đúng là gì?",
+   "options": [
+    "Đặt rowspan=\"2\" ở ô thứ Hai, bỏ ô tương ứng hàng sau.",
+    "Đặt colspan=\"2\" ở ô thứ Hai, bỏ ô tương ứng hàng sau.",
+    "Đặt rowspan=\"2\" ở ô thứ Hai, thêm ô trống hàng sau.",
+    "Đặt colspan=\"2\" ở ô thứ Hai, thêm ô trống cùng hàng."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C13",
+   "stem": "Phần văn bản hiển thị để người dùng bấm vào liên kết được đặt ở đâu trong thẻ <a>?",
+   "options": [
+    "Trong thuộc tính href.",
+    "Giữa thẻ mở và thẻ đóng <a>.",
+    "Trong thuộc tính target.",
+    "Sau thẻ đóng </a> của liên kết."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C14",
+   "stem": "Đường dẫn nào sau đây là đường dẫn tương đối tới tệp trong cùng thư mục?",
+   "options": [
+    "https://example.com/bai.html.",
+    "http://example.com/bai.html.",
+    "bai.html.",
+    "https://bai.html."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C15",
+   "stem": "Muốn bấm vào ảnh logo trường thì về trang chủ, cách viết nào sau đây đúng?",
+   "options": [
+    "<a href=\"index.html\" src=\"logo.png\">.",
+    "<img href=\"index.html\" src=\"logo.png\">.",
+    "<a src=\"index.html\"><img href=\"logo.png\"></a>.",
+    "<a href=\"index.html\"><img src=\"logo.png\"></a>."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C16",
+   "stem": "Trang index.html ở gốc, tệp gioithieu.html nằm trong thư mục con trang/. Liên kết đúng từ index.html là gì?",
+   "options": [
+    "<a href=\"trang/gioithieu.html\">Giới thiệu</a>.",
+    "<a href=\"../gioithieu.html\">Giới thiệu</a>.",
+    "<a href=\"gioithieu.html\">Giới thiệu</a>.",
+    "<a href=\"index/gioithieu.html\">Giới thiệu</a>."
+   ],
+   "correct": 0
+  },
+  {
+   "id": "C17",
+   "stem": "Thẻ nào sau đây dùng để chèn video giới thiệu trường vào trang web?",
+   "options": [
+    "<audio>.",
+    "<video>.",
+    "<img>.",
+    "<a>."
+   ],
+   "correct": 1
+  },
+  {
+   "id": "C18",
+   "stem": "Thuộc tính nào giúp video tự phát ngay khi học sinh mở trang giới thiệu?",
+   "options": [
+    "controls.",
+    "loop.",
+    "autoplay.",
+    "poster."
+   ],
+   "correct": 2
+  },
+  {
+   "id": "C19",
+   "stem": "Khi nhúng bản đồ trường bằng <iframe>, thuộc tính src chứa nội dung gì?",
+   "options": [
+    "Tên tệp ảnh bản đồ của trường.",
+    "Văn bản thay thế cho bản đồ.",
+    "Chiều rộng khung bản đồ hiển thị.",
+    "Địa chỉ trang bản đồ được nhúng."
+   ],
+   "correct": 3
+  },
+  {
+   "id": "C20",
+   "stem": "Ảnh gốc 640 × 480 pixel, chèn bằng <img src=\"thethao.png\" width=\"320\"> (chỉ đặt width). Ảnh hiển thị kích thước nào?",
+   "options": [
+    "320 × 240 pixel.",
+    "320 × 480 pixel.",
+    "320 × 320 pixel.",
+    "640 × 240 pixel."
+   ],
+   "correct": 0
+  }
+ ]
+};
+
+var state = {
+  name: "", lop: "", code: "", codeLabel: "",
+  questions: [],      /* câu đã xáo trộn: {id, stem, options[], correctPos} */
+  answers: {},        /* vị trí câu -> vị trí phương án đã chọn */
+  violations: 0, startTime: null, submitted: false,
+  timerId: null, remain: CONFIG.DURATION_SECONDS, lastViolAt: 0
+};
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function fmtTime(s){
+  var m = Math.floor(s / 60), r = s % 60;
+  return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+}
+
+$("btnStart").addEventListener("click", function(){
+  var name = $("hoTen").value.replace(/\s+/g, " ").trim();
+  if (!name){
+    $("startMsg").innerHTML = '<div class="err">Em chưa nhập họ tên.</div>';
+    return;
+  }
+  state.name = name;
+  state.lop = $("lop").value;
+  state.code = $("maDe").value;
+  state.codeLabel = $("maDe").options[$("maDe").selectedIndex].text.split(" — ")[2] || state.code;
+  state.startTime = new Date();
+  state.submitted = false;
+  state.violations = 0;
+  state.answers = {};
+  state.remain = CONFIG.DURATION_SECONDS;
+
+  /* Xáo trộn thứ tự câu và thứ tự phương án, theo dõi vị trí đáp án đúng */
+  state.questions = shuffle(BANK[state.code]).map(function(q){
+    var order = shuffle([0,1,2,3]);
+    return {
+      id: q.id, stem: q.stem,
+      options: order.map(function(oi){ return q.options[oi]; }),
+      correctPos: order.indexOf(q.correct),
+      origCorrect: q.correct, order: order
+    };
+  });
+
+  renderExam();
+  $("startScreen").classList.add("hidden");
+  $("examScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  if (document.documentElement.requestFullscreen){
+    document.documentElement.requestFullscreen().catch(function(){});
+  }
+  state.timerId = setInterval(tick, 1000);
+  updateBar();
+});
+
+function renderExam(){
+  var letters = ["A","B","C","D"];
+  var html = "";
+  state.questions.forEach(function(q, qi){
+    html += '<div class="card q"><div class="stem">Câu ' + (qi + 1) + '. ' +
+      escapeHtml(q.stem) + '</div>';
+    q.options.forEach(function(opt, oi){
+      html += '<button type="button" class="opt" data-q="' + qi + '" data-o="' + oi + '">' +
+        letters[oi] + '. ' + escapeHtml(opt) + '</button>';
+    });
+    html += '</div>';
+  });
+  $("questions").innerHTML = html;
+  var btns = document.querySelectorAll(".opt");
+  btns.forEach(function(b){
+    b.addEventListener("click", function(){
+      if (state.submitted) return;
+      var qi = Number(b.getAttribute("data-q"));
+      var oi = Number(b.getAttribute("data-o"));
+      state.answers[qi] = oi;
+      document.querySelectorAll('.opt[data-q="' + qi + '"]').forEach(function(x){
+        x.classList.toggle("sel", Number(x.getAttribute("data-o")) === oi);
+      });
+      updateBar();
+    });
+  });
+}
+function escapeHtml(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function answeredCount(){ return Object.keys(state.answers).length; }
+function updateBar(){
+  $("who").textContent = state.name + " — Lớp " + state.lop + " — " + state.codeLabel;
+  $("progress").textContent = "Đã làm " + answeredCount() + "/" + state.questions.length + " câu";
+  $("viol").textContent = "Vi phạm: " + state.violations + " lần";
+  $("timer").textContent = fmtTime(state.remain);
+  $("timer").classList.toggle("warn", state.remain <= 60);
+}
+function tick(){
+  if (state.submitted) return;
+  state.remain--;
+  if (state.remain <= 0){
+    state.remain = 0;
+    updateBar();
+    submitExam("timeout");
+    return;
+  }
+  updateBar();
+}
+
+/* Vi phạm: chuyển tab / ẩn trang / thoát toàn màn hình (gộp sự kiện trùng trong 1 giây) */
+function addViolation(){
+  if (state.submitted || !state.startTime) return;
+  var now = Date.now();
+  if (now - state.lastViolAt < 1000) return;
+  state.lastViolAt = now;
+  state.violations++;
+  updateBar();
+  if (state.violations >= 3){
+    alert("Em đã vi phạm 3 lần. Hệ thống tự nộp bài.");
+    submitExam("violation");
+  } else {
+    alert("Cảnh báo vi phạm lần " + state.violations + "/3: không chuyển tab, không thoát toàn màn hình.");
+  }
+}
+document.addEventListener("visibilitychange", function(){
+  if (document.hidden) addViolation();
+});
+document.addEventListener("fullscreenchange", function(){
+  if (!document.fullscreenElement && state.startTime && !state.submitted) addViolation();
+});
+
+$("btnSubmit").addEventListener("click", function(){
+  if (state.submitted) return;
+  var left = state.questions.length - answeredCount();
+  var msg = left > 0
+    ? "Em còn " + left + " câu chưa làm. Em chắc chắn muốn nộp bài?"
+    : "Em chắc chắn muốn nộp bài?";
+  if (confirm(msg)) submitExam("manual");
+});
+
+function submitExam(reason){
+  if (state.submitted) return;
+  state.submitted = true;
+  clearInterval(state.timerId);
+  var submitTime = new Date();
+
+  /* Chấm điểm và quy đáp án về chữ cái gốc A-D theo mã câu (giống cột JSON của hệ cũ) */
+  var letters = ["A","B","C","D"];
+  var correct = 0, answersById = {};
+  state.questions.forEach(function(q, qi){
+    var chosen = state.answers[qi];
+    if (chosen !== undefined){
+      answersById[q.id] = letters[q.order[chosen]];
+      if (chosen === q.correctPos) correct++;
+    }
+  });
+  var total = state.questions.length;
+  var score = Math.round(correct * 0.5 * 100) / 100;
+  var status = state.violations >= 3 ? "VI PHẠM" : "Bình thường";
+
+  /* Khóa đáp án, hiện điểm ngay */
+  document.querySelectorAll(".opt").forEach(function(b){ b.disabled = true; });
+  $("btnSubmit").disabled = true;
+  if (document.exitFullscreen && document.fullscreenElement){
+    document.exitFullscreen().catch(function(){});
+  }
+  $("examScreen").classList.add("hidden");
+  $("resultScreen").classList.remove("hidden");
+  window.scrollTo(0, 0);
+  $("resultWho").textContent = state.name + " — Lớp " + state.lop +
+    " — Tin 12 — Kiểm tra 15 phút (Bài 7–11) — " + state.codeLabel;
+  $("resultScore").textContent = score + " / 10";
+  $("resultDetail").textContent = "Trắc nghiệm: " + correct + "/" + total +
+    " câu đúng (" + score + " điểm)";
+  $("resultViol").textContent = state.violations > 0
+    ? "Số lần vi phạm: " + state.violations + (status === "VI PHẠM" ? " — VI PHẠM" : "")
+    : "Không có vi phạm.";
+
+  var payload = {
+    name: state.name,
+    class: state.lop,
+    code: state.code,
+    score: score,
+    correct: correct,
+    total: total,
+    violations: state.violations,
+    status: status,
+    answers: answersById,
+    startTime: state.startTime.toISOString(),
+    submitTime: submitTime.toISOString(),
+    token: CONFIG.TOKEN
+  };
+  sendScore(payload, 1);
+}
+
+function sendScore(payload, attempt){
+  var msg = $("sendMsg");
+  if (!CONFIG.ENDPOINT_URL || CONFIG.ENDPOINT_URL.indexOf("DAN_LINK") === 0){
+    msg.innerHTML = '<div class="note">Lưu ý cho giáo viên: trang chưa gắn link cổng nhận điểm ' +
+      '(CONFIG.ENDPOINT_URL trong index.html) nên điểm chưa được gửi về Google Sheet.</div>';
+    return;
+  }
+  msg.innerHTML = '<div class="note">Đang gửi điểm về giáo viên…</div>';
+  fetch(CONFIG.ENDPOINT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  }).then(function(){
+    msg.innerHTML = '<div class="ok">Đã gửi điểm về giáo viên. Em giữ nguyên màn hình này đến khi giáo viên cho phép rời chỗ.</div>';
+  }).catch(function(){
+    if (attempt < 2){
+      setTimeout(function(){ sendScore(payload, attempt + 1); }, 2000);
+    } else {
+      msg.innerHTML = '<div class="err">Chưa gửi được điểm về giáo viên. Em báo ngay cho giáo viên ' +
+        'và giữ nguyên màn hình điểm này, không tải lại trang.</div>';
+    }
+  });
+}
+</script>
+</body>
+</html>
