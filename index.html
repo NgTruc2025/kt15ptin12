@@ -1168,9 +1168,8 @@ function submitExam(reason){
   window.scrollTo(0, 0);
   $("resultWho").textContent = state.name + " — Lớp " + state.lop +
     " — Tin 12 — Kiểm tra 15 phút (Bài 7–11) — " + state.codeLabel;
-  $("resultScore").textContent = score + " / 10";
-  $("resultDetail").textContent = "Trắc nghiệm: " + correct + "/" + total +
-    " câu đúng (" + score + " điểm)";
+  $("resultScore").textContent = "";
+  $("resultDetail").textContent = "Bài làm của em đã được ghi nhận. Giáo viên sẽ chấm và thông báo kết quả sau.";
   $("resultViol").textContent = state.violations > 0
     ? "Số lần vi phạm: " + state.violations + (status === "VI PHẠM" ? " — VI PHẠM" : "")
     : "Không có vi phạm.";
@@ -1212,7 +1211,7 @@ function sendScore(payload, attempt){
       setTimeout(function(){ sendScore(payload, attempt + 1); }, 2000);
     } else {
       msg.innerHTML = '<div class="err">Chưa gửi được điểm về giáo viên. Em báo ngay cho giáo viên ' +
-        'và giữ nguyên màn hình điểm này, không tải lại trang.</div>';
+        'và giữ nguyên màn hình này, không tải lại trang.</div>';
     }
   });
 }
